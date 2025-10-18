@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杰の游戏档案 - </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // 定制游戏风配色与字体
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gamePrimary: '#FF4D4F', // 战神红
+                        gameSecondary: '#1890FF', // 竞技蓝
+                        gameDark: '#0F172A', // 深黑底
+                        gameLight: '#F8FAFC' // 浅灰调
+                    },
+                    fontFamily: {
+                        game: ['"Rajdhani"', 'sans-serif'] // 电竞感字体
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-glow {
+                text-shadow: 0 0 8px rgba(255, 77, 79, 0.6);
+            }
+            .bg-grid {
+                background-image: linear-gradient(rgba(30, 41, 59, 0.1) 1px, transparent 1px),
+                                linear-gradient(90deg, rgba(30, 41, 59, 0.1) 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+            .rank-badge {
+                clip-path: polygon(50% 0%, 100% 35%, 100% 100%, 0% 100%, 0% 35%);
+            }
+            .transition-game {
+                transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+        }
+
+        /* 全局游戏感样式 */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0F172A;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 77, 79, 0.05) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(24, 144, 255, 0.05) 0%, transparent 25%);
+        }
+        /* 数字跳动动画 */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-count {
+            animation: countUp 0.8s ease forwards;
+        }
+    </style>
+    <!-- 引入游戏风字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-game text-gameLight antialiased">
+    <!-- 导航栏：移除组队邀约 -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-gameDark/80 backdrop-blur-md">
+        <div class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+            <a href=" " class="text-xl font-bold text-gamePrimary flex items-center">
+                <span class="w-10 h-10 rounded-full bg-gamePrimary/20 flex items-center justify-center mr-3 border border-gamePrimary/30">
+                    <i class="fa fa-crosshairs text-gamePrimary text-lg"></i>
+                </span>
+                <span>PRO GAMER</span>
+            </a >
+            <nav class="hidden md:flex space-x-8">
+                个人档案
+                荣誉成就
+                游戏风格
+            </nav>
+            <button class="md:hidden text-gameLight text-xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 英雄区：替换组队邀约按钮为战绩详情 -->
+    <section class="min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-4 md:px-8 py-16 md:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="mb-6 inline-block">
+                        <span class="px-4 py-1 bg-gamePrimary/20 border border-gamePrimary/30 rounded-full text-gamePrimary text-sm font-medium">
+                            战神段位 · 亚洲前百
+                        </span>
+                    </div>
+                    <h1 class="text-[clamp(2.8rem,6vw,4.5rem)] font-bold leading-tight mb-6">
+                        战场收割者<br>
+                        <span class="text-gamePrimary text-glow">亚洲 #60</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gameLight/70 mb-8 max-w-lg leading-relaxed">
+                        单排战神局场均KD 6.27，团竞排位模式曾登榜全服 #91，
+                        擅长中远距离精准打击与残局极限反杀，专注每一场高质量对局。
+                    </p >
+
+                    <!-- 数据卡片：直观展示 -->
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-10">
+                        <div class="bg-gameDark/50 border border-gameLight/10 rounded-lg p-5 hover:border-gamePrimary/30 transition-game">
+                            <p class="text-gameLight/60 text-sm mb-1">亚洲单排最高排名</p >
+                            <p class="text-3xl font-bold text-gamePrimary animate-count" style="animation-delay: 0.2s">#60</p >
+                        </div>
+                        <div class="bg-gameDark/50 border border-gameLight/10 rounded-lg p-5 hover:border-gamePrimary/30 transition-game">
+                            <p class="text-gameLight/60 text-sm mb-1">战神局KD</p >
+                            <p class="text-3xl font-bold text-gamePrimary animate-count" style="animation-delay: 0.4s">6.27</p >
+                        </div>
+                        <div class="bg-gameDark/50 border border-gameLight/10 rounded-lg p-5 hover:border-gamePrimary/30 transition-game">
+                            <p class="text-gameLight/60 text-sm mb-1">团竞排位最高排名</p >
+                            <p class="text-3xl font-bold text-gamePrimary animate-count" style="animation-delay: 0.6s">#91</p >
+                        </div>
+                    </div>
+
+                    <!-- 按钮替换：移除组队邀约，保留查看成就 + 新增战绩详情 -->
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#achievements" class="px-8 py-3 bg-gamePrimary text-gameLight rounded-lg hover:bg-gamePrimary/90 transition-game shadow-lg hover:shadow-gamePrimary/20">
+                            查看完整成就
+                        </a >
+                        <a href="#gameplay" class="px-8 py-3 bg-transparent text-gameLight border border-gameLight/30 rounded-lg hover:border-gamePrimary transition-game">
+                            小杰NB
+                        </a >
+                    </div>
+                </div>
+
+                <!-- 角色形象：保持不变 -->
+                <div class="order-1 lg:order-2 relative">
+                    <div class="relative z-10 rounded-xl overflow-hidden shadow-2xl border border-gameLight/10 hover:border-gamePrimary/30 transition-game">
+                        <img src="旧cnb.jpg" alt="游戏角色形象" class="w-full h-auto object-cover">
+                        <!-- 战神徽章 -->
+                        <div class="absolute top-6 right-6 w-20 h-24 bg-gradient-to-b from-gamePrimary to-gamePrimary/70 rank-badge flex flex-col items-center justify-center text-white shadow-lg">
+                            <i class="fa fa-trophy text-2xl mb-1"></i>
+                            <span class="font-bold text-sm">战神</span>
+                        </div>
+                    </div>
+                    <!-- 装饰元素：增强电竞氛围 -->
+                    <div class="absolute -top-8 -right-8 w-48 h-48 bg-gamePrimary/10 rounded-full blur-3xl z-0"></div>
+                    <div class="absolute -bottom-10 -left-10 w-72 h-72 bg-gameSecondary/10 rounded-full blur-3xl z-0"></div>
+                    <!-- 数据流光效 -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border-2 border-dashed border-gameLight/10 rounded-xl z-0 animate-spin" style="animation-duration: 20s;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 个人档案：保持不变 -->
+    <section id="profile" class="py-20 bg-gameDark/50 border-t border-gameLight/5">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">个人游戏档案</h2>
+                <div class="w-20 h-1 bg-gamePrimary mx-auto mb-6 rounded-full"></div>
+                <p class="text-gameLight/60 max-w-2xl mx-auto">了解我的游戏ID、常用武器与擅长模式</p >
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- 档案卡片1：基础信息 -->
+                <div class="bg-gameDark/60 border border-gameLight/10 rounded-lg p-6 hover:border-gamePrimary/20 transition-game">
+                    <div class="w-12 h-12 bg-gamePrimary/20 rounded-lg flex items-center justify-center text-gamePrimary mb-5">
+                        <i class="fa fa-user text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">基础信息</h3>
+                    <ul class="space-y-3 text-gameLight/70">
+                        <li class="flex justify-between">
+                            <span>游戏ID</span>
+                            <span class="text-gameLight font-medium">你不用知道</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>主玩平台</span>
+                            <span class="text-gameLight font-medium">PC /手游</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>游戏时长</span>
+                            <span class="text-gameLight font-medium">2000+ 小时</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>当前段位</span>
+                            <span class="text-gamePrimary font-medium">无敌战神</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 档案卡片2：常用武器 -->
+                <div class="bg-gameDark/60 border border-gameLight/10 rounded-lg p-6 hover:border-gamePrimary/20 transition-game">
+                    <div class="w-12 h-12 bg-gamePrimary/20 rounded-lg flex items-center justify-center text-gamePrimary mb-5">
+                        <i class="fa fa-crosshairs text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">常用武器</h3>
+                    <ul class="space-y-3 text-gameLight/70">
+                        <li class="flex justify-between items-center">
+                            <span>主武器</span>
+                            <span class="text-gameLight font-medium">突击步枪 M416</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>副武器</span>
+                            <span class="text-gameLight font-medium">冲锋枪 Vector</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>近战武器</span>
+                            <span class="text-gameLight font-medium">军用匕首</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>投掷物</span>
+                            <span class="text-gameLight font-medium">破片手雷 + 烟雾弹</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 档案卡片3：擅长模式 -->
+                <div class="bg-gameDark/60 border border-gameLight/10 rounded-lg p-6 hover:border-gamePrimary/20 transition-game">
+                    <div class="w-12 h-12 bg-gamePrimary/20 rounded-lg flex items-center justify-center text-gamePrimary mb-5">
+                        <i class="fa fa-trophy text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">擅长模式</h3>
+                    <ul class="space-y-3 text-gameLight/70">
+                        <li class="flex justify-between items-center">
+                            <span>单排模式</span>
+                            <div class="flex text-gamePrimary">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>团竞模式</span>
+                            <div class="flex text-gamePrimary">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-half-o"></i>
+                            </div>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>四排模式</span>
+                            <div class="flex text-gamePrimary">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-o"></i>
+                            </div>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>娱乐模式</span>
+                            <div class="flex text-gamePrimary">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-o"></i>
+                                <i class="fa fa-star-o"></i>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 荣誉成就：补充完整代码（原内容截断部分补全） -->
+    <section id="achievements" class="py-20 border-t border-gameLight/5">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">荣誉成就</h2>
+                <div class="w-20 h-1 bg-gamePrimary mx-auto mb-6 rounded-full"></div>
+                <p class="text-gameLight/60 max-w-2xl mx-auto">每一份排名与数据，都是赛场实力的证明</p >
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- 成就1：单排战神 -->
+                <div class="bg-gameDark/60 border border-gameLight/10 rounded-xl overflow-hidden hover:border-gamePrimary/20 transition-game group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="小杰nb.jpg" alt="单排战神截图" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <!-- 原代码的成就1结束位置 -->
+</div>
+</div>
+
+<!-- 新增成就2：复制结构并修改内容 -->
+<div class="bg-gameDark/60 border border-gameLight/10 rounded-xl overflow-hidden hover:border-gamePrimary/20 transition-game group">
+  <div class="relative h-64 overflow-hidden">
+    <img src="1.jpg" alt="第二张游戏截图说明" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+  </div>
+</div>
+
+<!-- 新增成就3：继续复制结构 -->
+<div class="bg-gameDark/60 border border-gameLight/10 rounded-xl overflow-hidden hover:border-gamePrimary/20 transition-game group">
+  <div class="relative h-64 overflow-hidden">
+    <img src="2.jpg" alt="第三张游戏截图说明" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+  </div>
+</div>
+     <h2>帅气无需多言 掉！！！！！！！！！！！！！！！！！！！！！！！！！！！</h2>                   
